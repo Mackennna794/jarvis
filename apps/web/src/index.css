@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg-primary: #030711;
+  --color-bg-secondary: #071322;
+  --color-bg-tertiary: #0c1f35;
+  --color-accent-primary: #00e5ff;
+  --color-accent-hover: #5cf0ff;
+  --color-accent-stark: #ffb020;
+  --color-text-primary: #e6f7ff;
+  --color-text-secondary: #94c5db;
+  --color-text-muted: #6ea2bc;
+  --color-text-inverse: #021018;
+  --color-success: #2de39e;
+  --color-warning: #ffb020;
+  --color-error: #ff5c77;
+  --color-info: #56b4ff;
+
+  --font-display: 'Oxanium', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --color-bg-primary: #030711;
+  --color-bg-secondary: #071322;
+  --color-bg-tertiary: #0c1f35;
+  --color-surface: rgba(7, 19, 34, 0.72);
+  --color-border: rgba(0, 229, 255, 0.22);
+  --color-border-strong: rgba(0, 229, 255, 0.58);
+  --color-text-primary: #e6f7ff;
+  --color-text-secondary: #94c5db;
+  --color-text-muted: #6ea2bc;
+  --color-text-inverse: #021018;
+  --color-accent-primary: #00e5ff;
+  --color-accent-hover: #5cf0ff;
+  --color-accent-muted: rgba(0, 229, 255, 0.12);
+  --color-accent-stark: #ffb020;
+  --color-success: #2de39e;
+  --color-warning: #ffb020;
+  --color-error: #ff5c77;
+  --shadow-glow-cyan: 0 0 24px rgba(0, 229, 255, 0.24);
+  --shadow-glow-amber: 0 0 20px rgba(255, 176, 32, 0.22);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  background: radial-gradient(circle at 50% 38%, #0a1f3a 0%, #050d1c 46%, #030711 100%);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Visible keyboard focus ring (WCAG 2.1 AA — never outline: none without replacement) */
+:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 300;
+  background: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+  padding: 10px 16px;
+  font-weight: 600;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: top 150ms var(--ease-out);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Chamfered holographic panel */
+.holo-panel {
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    inset 0 0 18px rgba(0, 229, 255, 0.05),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+  clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+/* Subtle Antigravity CRT scanlines (pointer-events: none, <= 4% flicker variance) */
+.holo-scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 229, 255, 0.03) 0px,
+      rgba(0, 229, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+@keyframes holoFlicker {
+  0%,
+  100% {
+    opacity: 0.96;
+  }
+  42% {
+    opacity: 0.99;
+  }
+  48% {
+    opacity: 0.94;
+  }
+  75% {
+    opacity: 0.98;
+  }
+}
+
+@keyframes telemetryScroll {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-holo-flicker {
+    animation: holoFlicker 7s ease-in-out infinite;
+  }
+  .animate-telemetry-scroll {
+    animation: telemetryScroll 24s linear infinite;
+  }
+  .animate-telemetry-scroll:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Manual Calm Mode + OS reduced-motion override */
+.calm-mode .animate-holo-flicker,
+.calm-mode .animate-telemetry-scroll,
+.calm-mode .holo-scanlines {
+  animation: none !important;
+}
+.calm-mode .holo-scanlines {
+  opacity: 0.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .holo-scanlines {
+    opacity: 0.12;
+  }
+}

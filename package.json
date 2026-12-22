@@ -1,0 +1,37 @@
+{
+  "name": "jarvis-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c amber,cyan \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --workspace=@jarvis/api",
+    "dev:web": "npm run dev --workspace=@jarvis/web",
+    "build": "npm run build --workspace=@jarvis/shared && npm run build --workspace=@jarvis/api && npm run build --workspace=@jarvis/web",
+    "typecheck": "npm run typecheck --workspace=@jarvis/shared && npm run typecheck --workspace=@jarvis/api && npm run typecheck --workspace=@jarvis/web",
+    "test": "npm run test --workspace=@jarvis/api && npm run test --workspace=@jarvis/web",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "security:audit": "npm audit --audit-level=high",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.23.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.23.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.29.0"
+  }
+}

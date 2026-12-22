@@ -1,0 +1,13 @@
+{
+  "$comment": "Project-level MCP configuration for J.A.R.V.I.S. Run 'npx rea-agents@latest setup --client antigravity' on the host machine to register REA globally with Antigravity.",
+  "mcpServers": {
+    "rea": {
+      "command": "npx",
+      "args": ["-y", "rea-agents@latest", "--mcp"],
+      "env": {
+        "REA_CLIENT": "antigravity"
+      },
+      "description": "Reverse Engineer Anything (https://github.com/morluto/rea) — authorized static JS/Electron analysis and local Ghidra/JADX/Hopper/IDA orchestration."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "jarvis-demo-app",
+  "version": "1.0.0",
+  "main": "src/main.js",
+  "description": "Authorized sample Electron-style app for testing J.A.R.V.I.S. REA Workbench."
+}
