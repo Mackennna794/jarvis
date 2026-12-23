@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build --workspace=@jarvis/shared && npm run build --workspace=@jarvis/web",
+  "outputDirectory": "apps/web/dist",
+  "framework": "vite"
+}

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: jarvis-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_REQUIRED
+        value: 'true'
+      - key: REA_MODE
+        value: mock
+      - key: ALLOWED_ORIGINS
+        value: https://mackennna794.github.io
+      # Set these securely inside the Render dashboard (NEVER commit values)
+      - key: AUTH_SECRET
+        sync: false
+      - key: JARVIS_ACCESS_PASSKEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

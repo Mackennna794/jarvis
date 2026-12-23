@@ -11,10 +11,13 @@ import '@designcodeio/threeui/style.css';
  * exact fetched ThreeUI LandingPageFrame + canonical HTML + package CSS.
  */
 export function SublevelStudioLandingPage() {
+  const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
   return (
     <LandingPageFrame
       title="sublevel.studio — We build the stuff people remember"
-      sourceUrl="/landing-pages/sublevel-studio.html"
+      sourceUrl={`${base}landing-pages/sublevel-studio.html`}
     />
   );
 }
