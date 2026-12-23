@@ -142,10 +142,7 @@ export function createBrainProtectedRouter(
   return app;
 }
 
-export function createGeminiLiveRouter(
-  config: ServerConfig,
-  authGuard: MiddlewareHandler
-): Hono {
+export function createGeminiLiveRouter(config: ServerConfig, authGuard: MiddlewareHandler): Hono {
   const app = new Hono();
 
   app.post('/gemini-token', authGuard, async c => {
@@ -210,7 +207,10 @@ export function createSystemRouter(): Hono {
   const app = new Hono();
 
   app.get('/memory', c => {
-    const candidates = [resolve(process.cwd(), 'MEMORY.md'), resolve(process.cwd(), '../../MEMORY.md')];
+    const candidates = [
+      resolve(process.cwd(), 'MEMORY.md'),
+      resolve(process.cwd(), '../../MEMORY.md')
+    ];
     const file = candidates.find(p => existsSync(p));
     const content = file ? readFileSync(file, 'utf8') : '# MEMORY.md not found';
     const payload: SystemMemoryResponse = {

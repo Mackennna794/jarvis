@@ -21,6 +21,7 @@ npm run verify
 ```
 
 Optional token-saving tools:
+
 - **RTK** (Rust Token Killer): install from `https://github.com/rtk-ai/rtk` (Cargo or prebuilt binary) and follow `.skills/rtk/README.md`.
 - **Ponytail**: already scoped as project rule in `.skills/ponytail/SKILL.md` and enforced via `AGENTS.md`.
 
@@ -34,6 +35,7 @@ npm run dev
 ```
 
 Or individually:
+
 - `npm run dev:api` — Hono v5 server (`http://localhost:8787/api/health`)
 - `npm run dev:web` — Vite 8 React + R3F HUD (`http://localhost:5173`, proxies `/api/*` → `:8787`)
 
@@ -99,6 +101,7 @@ When `rtk` is installed, prefix verbose commands: `rtk npm test`, `rtk git diff`
 ## 7. Saving Context Back into `MEMORY.md`
 
 After completing any significant feature, ADR, dependency upgrade, or environment change:
+
 1. Update the affected section in `MEMORY.md` (keep it concise, factual, dated).
 2. If an architectural trade-off changed, append a new numbered ADR to `DECISIONS.md`.
 3. Check off finished items in `PHASES.md`.

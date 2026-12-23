@@ -111,7 +111,16 @@ export function App() {
         settleIdleOrListening();
       }
     },
-    [addMessage, addToolEvent, setActivePanel, setAssistantState, setLastError, setReaLoading, setReaResult, settleIdleOrListening]
+    [
+      addMessage,
+      addToolEvent,
+      setActivePanel,
+      setAssistantState,
+      setLastError,
+      setReaLoading,
+      setReaResult,
+      settleIdleOrListening
+    ]
   );
 
   const handleWake = useCallback(

@@ -110,7 +110,11 @@ export class ClapDetector {
         const now = performance.now();
         const cooldownOk = now - this.lastClapAt > 150;
 
-        if (cooldownOk && !audioLevelRef.speaking && isClapImpulse(peak, rms, this.baseline, this.threshold)) {
+        if (
+          cooldownOk &&
+          !audioLevelRef.speaking &&
+          isClapImpulse(peak, rms, this.baseline, this.threshold)
+        ) {
           this.lastClapAt = now;
 
           if (this.mode === 'single') {

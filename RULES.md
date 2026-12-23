@@ -68,6 +68,7 @@ These rules are **non-negotiable** for human contributors and AI agents working 
 ## 6. Ponytail Minimalism Rule
 
 Before adding any abstraction, helper, or dependency:
+
 1. Does this need to exist? (YAGNI)
 2. Does it already exist in `packages/shared` or this repo?
 3. Does the native Web / Node / standard library already do it?
@@ -78,6 +79,7 @@ Before adding any abstraction, helper, or dependency:
 ## 7. Quality Gates (CI & Local)
 
 Every PR must pass:
+
 - `npm run lint` (ESLint v10, zero warnings on CI)
 - `npm run format:check` (Prettier v3)
 - `npm run typecheck` (strict TypeScript across all workspaces)

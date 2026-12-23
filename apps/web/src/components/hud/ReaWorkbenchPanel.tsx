@@ -79,7 +79,11 @@ export function ReaWorkbenchPanel({
             className="min-h-[44px] w-full rounded-[4px] border border-[var(--color-border)] bg-[#030711]/90 px-3 text-xs text-[#E6F7FF]"
           />
           {fieldError && (
-            <p id="rea-target-error" role="alert" className="mt-1 flex items-center gap-1 text-[11px] text-[#FF5C77]">
+            <p
+              id="rea-target-error"
+              role="alert"
+              className="mt-1 flex items-center gap-1 text-[11px] text-[#FF5C77]"
+            >
               <AlertTriangle size={12} aria-hidden="true" />
               {fieldError}
             </p>

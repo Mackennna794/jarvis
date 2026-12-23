@@ -22,7 +22,9 @@ export function WaveformVisualizer({ active, calmMode }: { active: boolean; calm
         ? active
           ? 6
           : 2
-        : 4 + Math.max(audioLevelRef.level, audioLevelRef.speaking ? 0.45 : active ? 0.14 : 0.04) * (height * 0.42);
+        : 4 +
+          Math.max(audioLevelRef.level, audioLevelRef.speaking ? 0.45 : active ? 0.14 : 0.04) *
+            (height * 0.42);
 
       ctx.beginPath();
       ctx.lineWidth = 2;

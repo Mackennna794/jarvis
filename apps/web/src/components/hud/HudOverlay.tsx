@@ -99,8 +99,7 @@ export function HudOverlay({
     listEndRef.current?.scrollIntoView({ behavior: calmMode ? 'auto' : 'smooth', block: 'end' });
   }, [messages.length, calmMode]);
 
-  const latestJarvisReply =
-    [...messages].reverse().find(m => m.role === 'jarvis')?.text ?? null;
+  const latestJarvisReply = [...messages].reverse().find(m => m.role === 'jarvis')?.text ?? null;
 
   const isFullTemplate = activePanel === 'template-slot';
 
@@ -129,7 +128,10 @@ export function HudOverlay({
           </div>
         </div>
 
-        <nav aria-label="Sub-Level workspace drawers" className="holo-panel flex flex-wrap items-center gap-1 p-1">
+        <nav
+          aria-label="Sub-Level workspace drawers"
+          className="holo-panel flex flex-wrap items-center gap-1 p-1"
+        >
           {NAV_TABS.map(tab => {
             const Icon = tab.icon;
             const selected = activePanel === tab.id;

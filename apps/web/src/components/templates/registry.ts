@@ -10,7 +10,8 @@ export interface TemplateComponentProps {
  * Drop-in registry for extracted UI website templates.
  * Exact @designcodeio/threeui SublevelStudioLandingPage registered below.
  */
-export const templateRegistry: Partial<Record<TemplateSlotId, ComponentType<TemplateComponentProps>>> =
-  {
-    'hud.right-inspector': SublevelStudioTemplate
-  };
+export const templateRegistry: Partial<
+  Record<TemplateSlotId, ComponentType<TemplateComponentProps>>
+> = {
+  'hud.right-inspector': SublevelStudioTemplate
+};

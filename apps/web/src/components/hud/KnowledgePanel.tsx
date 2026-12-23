@@ -13,10 +13,7 @@ export function KnowledgePanel() {
 
   const refresh = useCallback(async () => {
     try {
-      const [res, mem] = await Promise.all([
-        apiClient.getKnowledge(),
-        apiClient.getSystemMemory()
-      ]);
+      const [res, mem] = await Promise.all([apiClient.getKnowledge(), apiClient.getSystemMemory()]);
       setData(res);
       setMemoryDoc(mem.content);
     } catch {

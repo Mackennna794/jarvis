@@ -54,7 +54,11 @@ export function constantTimeEquals(a: string, b: string): boolean {
   return timingSafeEqual(bufA, bufB);
 }
 
-export function issueSessionCookie(c: Context, config: ServerConfig, payload: SessionPayload): void {
+export function issueSessionCookie(
+  c: Context,
+  config: ServerConfig,
+  payload: SessionPayload
+): void {
   const token = createSessionToken(payload, config.sessionSecret);
   setCookie(c, SESSION_COOKIE_NAME, token, {
     httpOnly: true,

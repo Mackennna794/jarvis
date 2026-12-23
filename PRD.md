@@ -1,13 +1,13 @@
 # Product Requirements Document (PRD) — Project J.A.R.V.I.S.
 
-| Field | Value |
-| :--- | :--- |
-| **Product** | J.A.R.V.I.S. — Holographic 3D AI Assistant & Reverse-Engineering Workbench |
-| **Version** | 1.0.0-alpha |
-| **Status** | Approved for Phase 1 Scaffold |
-| **Primary Stack** | React 19 + Vite 8 + Tailwind CSS v4 + R3F 9 / Three.js r188 + Hono v5 + Zod v4 |
-| **REA Integration** | `https://github.com/morluto/rea` (`rea-agents` MCP/CLI) |
-| **Design Blueprint** | `.skills/ui-ux-design/` + `.skills/frontend-design/` |
+| Field                | Value                                                                          |
+| :------------------- | :----------------------------------------------------------------------------- |
+| **Product**          | J.A.R.V.I.S. — Holographic 3D AI Assistant & Reverse-Engineering Workbench     |
+| **Version**          | 1.0.0-alpha                                                                    |
+| **Status**           | Approved for Phase 1 Scaffold                                                  |
+| **Primary Stack**    | React 19 + Vite 8 + Tailwind CSS v4 + R3F 9 / Three.js r188 + Hono v5 + Zod v4 |
+| **REA Integration**  | `https://github.com/morluto/rea` (`rea-agents` MCP/CLI)                        |
+| **Design Blueprint** | `.skills/ui-ux-design/` + `.skills/frontend-design/`                           |
 
 ---
 
@@ -16,6 +16,7 @@
 **J.A.R.V.I.S.** (Just A Rather Very Intelligent System) is a production-ready, spatial 3D holographic AI assistant and reverse-engineering workbench built for the modern web. Inspired by Tony Stark's laboratory HUD and the kinetic precision of the Antigravity interface—scrolling spatial controls, subtle CRT/scanline hologram flicker, reactive voice/audio waveforms, and live telemetry—it turns voice interaction and software analysis into an unmistakable, tactile workspace.
 
 **Core Experience Promise:**
+
 > User says **"Hi J.A.R.V.I.S."** → Assistant responds **"Hi sir"** within 300ms (perceived instant), locks into real-time listening mode, animates the 3D Arc Core and waveform reactively, and spawns interactive 3D holographic panels containing telemetry, insights, and sandboxed reverse-engineering evidence.
 
 ---
@@ -31,6 +32,7 @@
 ## 3. Core User Journeys
 
 ### Journey A: Voice Wake-Word → Hologram Response
+
 1. User opens J.A.R.V.I.S. (passes optional Auth Gate or enters demo session).
 2. The 3D Arc Core renders with smooth staggered reveal; telemetry rail boots cleanly.
 3. User clicks **Activate Voice** (required by browser autoplay/mic policy) or presses `V` (keyboard shortcut).
@@ -40,17 +42,20 @@
 7. Spoken command routes to `POST /api/assistant/command` (or SSE `/api/assistant/stream`) and spawns/updates a spatial panel.
 
 ### Journey B: Reverse-Engineering Workbench (`morluto/rea`)
+
 1. User switches to or summons the **REA Workbench** holographic panel.
 2. User enters a target path inside the configured **allowlist root** (e.g., `./samples/demo-app`) or selects an analysis preset (`javascript-app`, `electron-asar`, `binary-metadata`).
 3. Backend validates path traversal, symlink escape, and allowlist boundaries before invoking the `ReaAdapter` (`cli-adapter` running `rea-agents` via `execFile` with no shell, or `mock-adapter` when REA/Node tools are unavailable).
 4. Structured JSON evidence (modules, imports, IPC channels, routes, limitations, unknowns) streams back and renders inside interactive holographic cards + 3D spatial node rings.
 
 ### Journey C: Extracted UI Template Injection
+
 1. Designer extracts a web UI section/template (e.g., landing telemetry card, graph inspector, command console).
 2. Developer drops it into `apps/web/src/components/templates/` and registers it in `registry.ts` against the typed `TemplateSlotId`.
 3. J.A.R.V.I.S. renders the template inside the spatial HUD frame automatically inheriting design tokens, error boundaries, and reduced-motion rules.
 
 ### Journey D: Reduced-Motion / No-WebGL Accessibility Flow
+
 1. User has `prefers-reduced-motion: reduce` enabled (or clicks **Calm Mode** in the HUD).
 2. All CRT flickering, scanline drift, camera auto-rotation, and pulse shaders gracefully settle to static high-contrast clarity.
 3. If WebGL context fails or is unavailable, `WebGLFallback` displays an accessible 2D holographic SVG Arc Core with full voice, telemetry, and REA workbench parity.
@@ -59,18 +64,18 @@
 
 ## 4. Functional Requirements
 
-| ID | Requirement | Priority | Phase |
-| :--- | :--- | :--- | :--- |
-| FR-01 | Wake-word detection (`"hi jarvis"`) & immediate `"Hi sir"` greeting via Web Speech API with text/button fallback | P0 | Phase 3 |
-| FR-02 | Real-time microphone audio analyser driving 3D Arc Core & HUD waveform | P0 | Phase 2–3 |
-| FR-03 | R3F 3D scene with custom GLSL hologram shader, kinetic rings, particle field, Bloom/ChromaticAberration, and scroll-linked depth | P0 | Phase 2 |
-| FR-04 | Subtle CRT/hologram flickering & scanlines strictly ≤ 3 Hz and fully gated by `prefers-reduced-motion` | P0 | Phase 2 |
-| FR-05 | Typed `TemplateSlot` registry for seamless drop-in of extracted UI templates | P0 | Phase 2 |
-| FR-06 | Sandboxed `ReaAdapter` interface integrating `morluto/rea` (`rea-agents`) with mock fallback and strict allowlist enforcement | P0 | Phase 4 |
-| FR-07 | Auth scaffolding using `httpOnly`, `SameSite=Lax` cookies, protected API routes, and zero `localStorage` tokens | P0 | Phase 5 |
-| FR-08 | Server-Sent Events (`/api/assistant/stream`) for streaming AI assistant responses | P1 | Phase 3 |
-| FR-09 | Error boundaries, WebGL context loss fallback, structured request logging, and `/api/health` readiness endpoint | P0 | Phase 1–5 |
-| FR-10 | Project-level `.mcp.json` configuring `rea-agents` and documenting `ponytail` & `rtk` workflow tooling | P0 | Phase 1 |
+| ID    | Requirement                                                                                                                      | Priority | Phase     |
+| :---- | :------------------------------------------------------------------------------------------------------------------------------- | :------- | :-------- |
+| FR-01 | Wake-word detection (`"hi jarvis"`) & immediate `"Hi sir"` greeting via Web Speech API with text/button fallback                 | P0       | Phase 3   |
+| FR-02 | Real-time microphone audio analyser driving 3D Arc Core & HUD waveform                                                           | P0       | Phase 2–3 |
+| FR-03 | R3F 3D scene with custom GLSL hologram shader, kinetic rings, particle field, Bloom/ChromaticAberration, and scroll-linked depth | P0       | Phase 2   |
+| FR-04 | Subtle CRT/hologram flickering & scanlines strictly ≤ 3 Hz and fully gated by `prefers-reduced-motion`                           | P0       | Phase 2   |
+| FR-05 | Typed `TemplateSlot` registry for seamless drop-in of extracted UI templates                                                     | P0       | Phase 2   |
+| FR-06 | Sandboxed `ReaAdapter` interface integrating `morluto/rea` (`rea-agents`) with mock fallback and strict allowlist enforcement    | P0       | Phase 4   |
+| FR-07 | Auth scaffolding using `httpOnly`, `SameSite=Lax` cookies, protected API routes, and zero `localStorage` tokens                  | P0       | Phase 5   |
+| FR-08 | Server-Sent Events (`/api/assistant/stream`) for streaming AI assistant responses                                                | P1       | Phase 3   |
+| FR-09 | Error boundaries, WebGL context loss fallback, structured request logging, and `/api/health` readiness endpoint                  | P0       | Phase 1–5 |
+| FR-10 | Project-level `.mcp.json` configuring `rea-agents` and documenting `ponytail` & `rtk` workflow tooling                           | P0       | Phase 1   |
 
 ---
 
@@ -85,6 +90,7 @@
 ---
 
 ## 6. Sub-Level UI & Dual Live Brain Architecture (`#main-hud`)
+
 - **Level 0 — Surface Core HUD**: Full-screen glowing 3D Arc Core reacting in real time to `idle | listening | greeting | thinking | speaking | interrupted | tool_running | error`, with Voice Wake, Double-Clap Wake (`ClapDetector`), and Calm Mode fallback.
 - **Level 1 — Sub-Level Spatial Drawers**: On-demand holographic drawers for `Brain` (Live Brain selector + transcript + 2nd opinion), `REA` (sandboxed Workbench), `Memory` (`MEMORY.md` viewer + Data Feeder), `Stream` (live tool-call latency telemetry), and `Sublevel` (exact ThreeUI `<SublevelStudioLandingPage />` slot).
 - **Level 2 — Deep System Drawer**: Masked readiness booleans (`hasGeminiKey`, `hasOpenAiKey`, `hasAuthSecret`, `hasSandboxPath`), MCP server status (`rea`, `ponytail`, `rtk`), and 5-role sub-agent routing toggles.

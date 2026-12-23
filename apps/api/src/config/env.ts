@@ -73,7 +73,9 @@ export function loadServerConfig(env: NodeJS.ProcessEnv = process.env): ServerCo
     'LLM_MODEL'
   ]);
   const normalized: NodeJS.ProcessEnv = Object.fromEntries(
-    Object.entries(env).filter(([k, v]) => !(blankKeys.has(k) && v !== undefined && v.trim() === ''))
+    Object.entries(env).filter(
+      ([k, v]) => !(blankKeys.has(k) && v !== undefined && v.trim() === '')
+    )
   );
 
   const parsed = ServerEnvSchema.parse(normalized);
@@ -89,11 +91,9 @@ export function loadServerConfig(env: NodeJS.ProcessEnv = process.env): ServerCo
   }
 
   const geminiApiKey =
-    parsed.GEMINI_API_KEY ??
-    (parsed.LLM_PROVIDER === 'gemini' ? parsed.LLM_API_KEY : undefined);
+    parsed.GEMINI_API_KEY ?? (parsed.LLM_PROVIDER === 'gemini' ? parsed.LLM_API_KEY : undefined);
   const openaiApiKey =
-    parsed.OPENAI_API_KEY ??
-    (parsed.LLM_PROVIDER === 'openai' ? parsed.LLM_API_KEY : undefined);
+    parsed.OPENAI_API_KEY ?? (parsed.LLM_PROVIDER === 'openai' ? parsed.LLM_API_KEY : undefined);
 
   const sandboxFromSingle = parsed.REVERSE_ENG_SANDBOX_PATH
     ? [parsed.REVERSE_ENG_SANDBOX_PATH.trim()]

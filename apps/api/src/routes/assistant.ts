@@ -25,7 +25,10 @@ export function createAssistantRouter(llm: JarvisLlmAdapter): Hono {
 
   app.post('/knowledge', async c => {
     if (!(llm instanceof PersonaAdapter)) {
-      return c.json({ error: { code: 'UNSUPPORTED', message: 'Knowledge store unavailable.' } }, 501);
+      return c.json(
+        { error: { code: 'UNSUPPORTED', message: 'Knowledge store unavailable.' } },
+        501
+      );
     }
     let body: unknown;
     try {
@@ -46,7 +49,10 @@ export function createAssistantRouter(llm: JarvisLlmAdapter): Hono {
 
   app.delete('/knowledge/:id', c => {
     if (!(llm instanceof PersonaAdapter)) {
-      return c.json({ error: { code: 'UNSUPPORTED', message: 'Knowledge store unavailable.' } }, 501);
+      return c.json(
+        { error: { code: 'UNSUPPORTED', message: 'Knowledge store unavailable.' } },
+        501
+      );
     }
     const ok = llm.getKnowledgeStore().deleteEntry(c.req.param('id'));
     if (!ok) {

@@ -9,7 +9,10 @@ export function HologramRings({ calmMode }: { calmMode: boolean }) {
 
   const outerGeo = useMemo(() => new THREE.TorusGeometry(2.05, 0.012, 16, 128), []);
   const midGeo = useMemo(() => new THREE.TorusGeometry(1.68, 0.016, 12, 96, Math.PI * 1.5), []);
-  const accentGeo = useMemo(() => new THREE.TorusGeometry(2.38, 0.008, 12, 128, Math.PI * 0.85), []);
+  const accentGeo = useMemo(
+    () => new THREE.TorusGeometry(2.38, 0.008, 12, 128, Math.PI * 0.85),
+    []
+  );
 
   const cyanMat = useMemo(
     () =>

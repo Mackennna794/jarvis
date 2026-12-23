@@ -1,8 +1,4 @@
-import type {
-  AssistantState,
-  ChatGptToolRequest,
-  ChatGptToolResponse
-} from '@jarvis/shared';
+import type { AssistantState, ChatGptToolRequest, ChatGptToolResponse } from '@jarvis/shared';
 import { apiClient } from '../services/api-client.js';
 
 /**

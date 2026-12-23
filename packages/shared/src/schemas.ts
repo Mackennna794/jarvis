@@ -63,7 +63,9 @@ export type GeminiTokenResponse = z.infer<typeof GeminiTokenResponseSchema>;
 
 export const ChatGptToolRequestSchema = z.object({
   prompt: z.string().trim().min(1).max(4000),
-  purpose: z.enum(['reasoning', 'code-review', 'second-opinion', 'rea-summary']).default('second-opinion')
+  purpose: z
+    .enum(['reasoning', 'code-review', 'second-opinion', 'rea-summary'])
+    .default('second-opinion')
 });
 export type ChatGptToolRequest = z.infer<typeof ChatGptToolRequestSchema>;
 
@@ -225,10 +227,16 @@ export type HealthResponse = z.infer<typeof HealthResponseSchema>;
 export const WAKE_PHRASES = ['hi jarvis', 'hey jarvis', 'hello jarvis', 'jarvis'] as const;
 
 export function matchesWakePhrase(transcript: string, customPhrase?: string): boolean {
-  const normalized = transcript.toLowerCase().replaceAll(/[^\w\s]/g, '').trim();
+  const normalized = transcript
+    .toLowerCase()
+    .replaceAll(/[^\w\s]/g, '')
+    .trim();
   if (!normalized) return false;
   if (customPhrase) {
-    const cleanCustom = customPhrase.toLowerCase().replaceAll(/[^\w\s]/g, '').trim();
+    const cleanCustom = customPhrase
+      .toLowerCase()
+      .replaceAll(/[^\w\s]/g, '')
+      .trim();
     if (cleanCustom && normalized.includes(cleanCustom)) return true;
   }
   return WAKE_PHRASES.some(phrase => normalized.includes(phrase));

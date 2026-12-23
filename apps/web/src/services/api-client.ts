@@ -81,8 +81,7 @@ export const apiClient = {
       body: JSON.stringify(payload)
     }),
   getBrainHealth: () => requestJson<BrainHealth>('/brain/health'),
-  mintGeminiToken: () =>
-    requestJson<GeminiTokenResponse>('/live/gemini-token', { method: 'POST' }),
+  mintGeminiToken: () => requestJson<GeminiTokenResponse>('/live/gemini-token', { method: 'POST' }),
   runChatGptTool: (payload: ChatGptToolRequest) =>
     requestJson<ChatGptToolResponse>('/brain/chatgpt', {
       method: 'POST',

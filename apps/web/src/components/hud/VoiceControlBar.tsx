@@ -69,7 +69,11 @@ export function VoiceControlBar({
             className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] bg-[#00E5FF] px-4 py-2 text-xs font-semibold tracking-wider text-[#021018] uppercase transition hover:bg-[#5CF0FF]"
             aria-pressed={listening}
           >
-            {listening ? <MicOff size={16} aria-hidden="true" /> : <Mic size={16} aria-hidden="true" />}
+            {listening ? (
+              <MicOff size={16} aria-hidden="true" />
+            ) : (
+              <Mic size={16} aria-hidden="true" />
+            )}
             {listening ? 'Stop Listening' : 'Activate Voice'}
           </button>
 
@@ -100,10 +104,16 @@ export function VoiceControlBar({
             type="button"
             onClick={onToggleMute}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[4px] border border-[var(--color-border)] bg-transparent text-[#94C5DB] transition hover:border-[var(--color-border-strong)] hover:text-[#E6F7FF]"
-            aria-label={muted ? 'Unmute J.A.R.V.I.S. voice output' : 'Mute J.A.R.V.I.S. voice output'}
+            aria-label={
+              muted ? 'Unmute J.A.R.V.I.S. voice output' : 'Mute J.A.R.V.I.S. voice output'
+            }
             aria-pressed={muted}
           >
-            {muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+            {muted ? (
+              <VolumeX size={16} aria-hidden="true" />
+            ) : (
+              <Volume2 size={16} aria-hidden="true" />
+            )}
           </button>
         </div>
 
@@ -132,7 +142,8 @@ export function VoiceControlBar({
             htmlFor="jarvis-command-input"
             className="mb-1 block text-[11px] tracking-[0.12em] text-[#94C5DB] uppercase"
           >
-            Command Input <span className="text-[#6EA2BC]">(Ctrl+K · Double-Clap Wake Supported)</span>
+            Command Input{' '}
+            <span className="text-[#6EA2BC]">(Ctrl+K · Double-Clap Wake Supported)</span>
           </label>
           <input
             ref={inputRef}
@@ -153,7 +164,10 @@ export function VoiceControlBar({
         </button>
       </form>
 
-      <div className="flex flex-col gap-1 border-t border-[var(--color-border)] pt-2 text-[11px]" aria-live="polite">
+      <div
+        className="flex flex-col gap-1 border-t border-[var(--color-border)] pt-2 text-[11px]"
+        aria-live="polite"
+      >
         <p className="text-[#94C5DB]">
           <span className="font-semibold text-[#00E5FF] uppercase">[{assistantState}]</span>{' '}
           {clapActive

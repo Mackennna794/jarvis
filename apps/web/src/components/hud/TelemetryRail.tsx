@@ -65,7 +65,9 @@ export function TelemetryRail({ calmMode, listening, reaCapabilities }: Telemetr
         className="relative h-24 overflow-hidden border-t border-[var(--color-border)] pt-2"
         aria-hidden="true"
       >
-        <ul className={`space-y-1.5 text-[11px] text-[#6EA2BC] ${calmMode ? '' : 'animate-telemetry-scroll'}`}>
+        <ul
+          className={`space-y-1.5 text-[11px] text-[#6EA2BC] ${calmMode ? '' : 'animate-telemetry-scroll'}`}
+        >
           {[...STREAM_LINES, ...STREAM_LINES].map((line, index) => (
             <li key={`${index}-${line}`} className="truncate">
               {line}

@@ -43,10 +43,7 @@ export function createAuthRouter(config: ServerConfig): Hono {
 
     const parsed = AuthLoginRequestSchema.safeParse(body);
     if (!parsed.success) {
-      return c.json(
-        { error: { code: 'VALIDATION_ERROR', message: 'Passkey is required.' } },
-        400
-      );
+      return c.json({ error: { code: 'VALIDATION_ERROR', message: 'Passkey is required.' } }, 400);
     }
 
     if (!config.accessPasskey) {

@@ -1,6 +1,6 @@
 # J.A.R.V.I.S. — Holographic 3D AI Assistant & Reverse-Engineering Workbench
 
-> *"Orbital Obsidian Hologram"* — A production-ready, full-stack spatial 3D AI assistant inspired by Tony Stark's J.A.R.V.I.S. interface and Antigravity's kinetic HUD aesthetics, wired with a sandboxed adapter for [morluto/rea](https://github.com/morluto/rea) (Reverse Engineer Anything).
+> _"Orbital Obsidian Hologram"_ — A production-ready, full-stack spatial 3D AI assistant inspired by Tony Stark's J.A.R.V.I.S. interface and Antigravity's kinetic HUD aesthetics, wired with a sandboxed adapter for [morluto/rea](https://github.com/morluto/rea) (Reverse Engineer Anything).
 
 ## Quick Start
 
@@ -31,16 +31,16 @@ npm run dev                   # API on :8787 + 3D Web HUD on :5173
 
 ## Key Commands
 
-| Command | Action |
-| :--- | :--- |
-| `npm run dev` | Start API (`:8787`) and Web HUD (`:5173`) concurrently |
-| `npm run lint` | ESLint v10 across all workspaces |
-| `npm run format:check` | Prettier v3 formatting check |
-| `npm run typecheck` | Strict TypeScript validation |
-| `npm test` | Vitest unit & component tests |
-| `npm run build` | Build `shared`, `api`, and `web` |
-| `npm run security:audit` | Dependency vulnerability audit |
-| `npm run verify` | Run lint + typecheck + test + build |
+| Command                  | Action                                                 |
+| :----------------------- | :----------------------------------------------------- |
+| `npm run dev`            | Start API (`:8787`) and Web HUD (`:5173`) concurrently |
+| `npm run lint`           | ESLint v10 across all workspaces                       |
+| `npm run format:check`   | Prettier v3 formatting check                           |
+| `npm run typecheck`      | Strict TypeScript validation                           |
+| `npm test`               | Vitest unit & component tests                          |
+| `npm run build`          | Build `shared`, `api`, and `web`                       |
+| `npm run security:audit` | Dependency vulnerability audit                         |
+| `npm run verify`         | Run lint + typecheck + test + build                    |
 
 ## Integrating REA (`morluto/rea`)
 

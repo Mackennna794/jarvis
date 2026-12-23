@@ -2,7 +2,8 @@ import type { ReaAnalysisResult, ReaAnalyzeRequest, ReaCapabilities } from '@jar
 
 export class ReaSandboxError extends Error {
   constructor(
-    public readonly code: 'PATH_TRAVERSAL' | 'PATH_OUTSIDE_ALLOWLIST' | 'NO_ALLOWED_ROOTS' | 'TARGET_NOT_FOUND',
+    public readonly code:
+      'PATH_TRAVERSAL' | 'PATH_OUTSIDE_ALLOWLIST' | 'NO_ALLOWED_ROOTS' | 'TARGET_NOT_FOUND',
     message: string
   ) {
     super(message);

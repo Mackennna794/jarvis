@@ -74,6 +74,7 @@ jarvis/
 ## 3. Core Subsystems
 
 ### 3.1 Frontend 3D Rendering Engine (`apps/web/src/components/scene/`)
+
 - **Stack**: Three.js `r188`, `@react-three/fiber` `v9`, `@react-three/drei` `v10`, `@react-three/postprocessing` `v3`.
 - **ArcCore**: Custom `shaderMaterial` GLSL shader combining Fresnel edge glow, radial harmonic scanlines, subtle CRT flicker (gated by `uReducedMotion`), and voice-reactive displacement driven by `uAudioLevel`.
 - **HologramRings**: Concentric kinetic rings rotating via delta-timed `useFrame` mutations (no React state updates per frame).
@@ -83,22 +84,27 @@ jarvis/
 - **Resilience**: `ErrorBoundary` + WebGL context loss listener (`webglcontextlost`) seamlessly swap to `WebGLFallback` (accessible 2D SVG Arc Core).
 
 ### 3.2 Voice & Audio Pipeline (`apps/web/src/services/`)
+
 - **Wake-Word & STT**: Browser `SpeechRecognition` / `webkitSpeechRecognition` wrapped behind `VoiceEngine` (Dependency Inversion: mockable/swappable with Whisper/WebRTC later).
 - **Wake Detection**: Case-insensitive match against configurable phrase (`"hi jarvis"`, `"hey jarvis"`, `"jarvis"`).
 - **Response Loop**: Immediate state transition to `greeting`, speaks **`"Hi sir"`** via `SpeechSynthesisUtterance` (or silent text/ARIA live announcement if muted), then opens command listening window.
 - **Audio Reactivity**: Web Audio `AnalyserNode` computes normalized RMS energy into `audio-level.ts` mutable object so `useFrame` and waveform canvas read at 60fps with zero GC churn or React re-renders.
 
 ### 3.3 State Management
+
 - **Zustand v5** (`jarvis-store.ts`) manages UI/session state: `assistantState`, `transcript`, `messages`, `activePanels`, `reducedMotion`, `authStatus`, `reaJobs`, and `telemetry`.
 - Transient high-frequency data (audio RMS, mouse NDC coordinates) stays in plain mutable refs outside Zustand subscriptions.
 
 ### 3.4 Agent & LLM Orchestration Layer (`apps/api/src/adapters/llm/`)
+
 - Interface: `JarvisLlmAdapter` (`respond(command, context) -> AsyncIterable<AssistantChunk> | AssistantResponse`).
 - Default implementation: `PersonaAdapter` with J.A.R.V.I.S. persona (`"Hi sir"`), deterministic command intent classification (`greeting`, `telemetry`, `rea-help`, `panel-control`, `general`), and ready-to-wire extension point for Gemini / OpenAI / Anthropic / local LLM providers via server-only env vars.
 - Transport: `POST /api/assistant/command` (request/response) and `GET /api/assistant/stream` (SSE real-time streaming tokens).
 
 ### 3.5 Reverse-Engineering Adapter (`apps/api/src/adapters/rea/`)
+
 Integrating **`https://github.com/morluto/rea`** (`rea-agents`):
+
 - **Interface (`ReaAdapter`)**:
   - `getCapabilities()` → reports active mode (`cli` vs `mock`), allowed roots, and supported analyzers.
   - `analyze(request)` → returns normalized `ReaAnalysisResult` containing `evidence`, `modules`, `routes`, `ipcChannels`, `limitations`, and `unknowns`.
@@ -112,6 +118,7 @@ Integrating **`https://github.com/morluto/rea`** (`rea-agents`):
   - `cli`: invokes `rea-agents analyze-javascript-application <absPath> --json` safely via `execFile` when `REA_MODE=cli` and Node + `rea-agents` are configured.
 
 ### 3.6 Auth & Session Architecture
+
 - Token storage rule (from `ui-ux-design` skill): **NEVER `localStorage` or `sessionStorage` for auth tokens.**
 - API issues `HttpOnly; SameSite=Lax; Path=/` (plus `Secure` in production) HMAC-SHA256 signed session cookies using `SESSION_SECRET` (validated server-side via Zod, never hardcoded).
 - State-changing requests verify `Origin` matches `ALLOWED_ORIGINS` (CSRF defense).
@@ -121,23 +128,23 @@ Integrating **`https://github.com/morluto/rea`** (`rea-agents`):
 
 ## 4. API Contracts (All Validated via `packages/shared` Zod v4)
 
-| Method | Path | Auth | Purpose |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | Public | Liveness & readiness probe (version, REA mode, uptime) |
-| `POST` | `/api/auth/login` | Public | Validates passkey/credentials against env-configured hash, sets `httpOnly` cookie |
-| `POST` | `/api/auth/logout` | Cookie | Clears session cookie |
-| `GET` | `/api/auth/session` | Public | Returns `{ authenticated, user }` without exposing secrets |
-| `POST` | `/api/assistant/command` | Protected | Sends user command, returns structured J.A.R.V.I.S. reply + UI panel actions |
-| `POST` | `/api/assistant/stream` | Protected | SSE token stream for low-latency holographic output |
-| `GET` | `/api/brain/health` | Public | Masked readiness booleans (`hasGeminiKey`, `hasOpenAiKey`, `hasAuthSecret`, `hasSandboxPath`) & MCP status |
-| `POST` | `/api/live/gemini-token` | Protected | Mints short-lived ephemeral Gemini Live token (or mock-replay token when unset) |
-| `POST` | `/api/brain/chatgpt` | Protected | Runs OpenAI server-side as a silent secondary reasoning/code tool (or mock-replay fallback) |
-| `GET` | `/api/system/memory` | Protected | Returns `MEMORY.md` content for the Level 1 Memory & Context drawer |
-| `GET` | `/api/assistant/knowledge` | Protected | Lists auto-loaded project docs & custom persistent knowledge entries |
-| `POST` | `/api/assistant/knowledge` | Protected | Feeds custom knowledge snippet into persistent store |
-| `DELETE` | `/api/assistant/knowledge/:id` | Protected | Deletes a custom knowledge entry |
-| `GET` | `/api/rea/capabilities` | Protected | Reports REA adapter mode, supported target types, and allowed root labels |
-| `POST` | `/api/rea/analyze` | Protected | Runs allowlisted sandboxed analysis (`mock` or `cli`) and returns structured evidence |
+| Method   | Path                           | Auth      | Purpose                                                                                                    |
+| :------- | :----------------------------- | :-------- | :--------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/health`                  | Public    | Liveness & readiness probe (version, REA mode, uptime)                                                     |
+| `POST`   | `/api/auth/login`              | Public    | Validates passkey/credentials against env-configured hash, sets `httpOnly` cookie                          |
+| `POST`   | `/api/auth/logout`             | Cookie    | Clears session cookie                                                                                      |
+| `GET`    | `/api/auth/session`            | Public    | Returns `{ authenticated, user }` without exposing secrets                                                 |
+| `POST`   | `/api/assistant/command`       | Protected | Sends user command, returns structured J.A.R.V.I.S. reply + UI panel actions                               |
+| `POST`   | `/api/assistant/stream`        | Protected | SSE token stream for low-latency holographic output                                                        |
+| `GET`    | `/api/brain/health`            | Public    | Masked readiness booleans (`hasGeminiKey`, `hasOpenAiKey`, `hasAuthSecret`, `hasSandboxPath`) & MCP status |
+| `POST`   | `/api/live/gemini-token`       | Protected | Mints short-lived ephemeral Gemini Live token (or mock-replay token when unset)                            |
+| `POST`   | `/api/brain/chatgpt`           | Protected | Runs OpenAI server-side as a silent secondary reasoning/code tool (or mock-replay fallback)                |
+| `GET`    | `/api/system/memory`           | Protected | Returns `MEMORY.md` content for the Level 1 Memory & Context drawer                                        |
+| `GET`    | `/api/assistant/knowledge`     | Protected | Lists auto-loaded project docs & custom persistent knowledge entries                                       |
+| `POST`   | `/api/assistant/knowledge`     | Protected | Feeds custom knowledge snippet into persistent store                                                       |
+| `DELETE` | `/api/assistant/knowledge/:id` | Protected | Deletes a custom knowledge entry                                                                           |
+| `GET`    | `/api/rea/capabilities`        | Protected | Reports REA adapter mode, supported target types, and allowed root labels                                  |
+| `POST`   | `/api/rea/analyze`             | Protected | Runs allowlisted sandboxed analysis (`mock` or `cli`) and returns structured evidence                      |
 
 ---
 

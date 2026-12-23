@@ -50,7 +50,9 @@ function pickJarvisVoice(): SpeechSynthesisVoice | null {
   if (voices.length === 0) return null;
   // Prefer crisp British English voices for J.A.R.V.I.S. persona
   return (
-    voices.find(v => /en-GB/i.test(v.lang) && /male|daniel|george|ryan|arthur|oliver/i.test(v.name)) ??
+    voices.find(
+      v => /en-GB/i.test(v.lang) && /male|daniel|george|ryan|arthur|oliver/i.test(v.name)
+    ) ??
     voices.find(v => /en-GB/i.test(v.lang)) ??
     voices.find(v => /^en/i.test(v.lang)) ??
     voices[0] ??
@@ -101,9 +103,7 @@ export function speakJarvis(text: string, muted = false, onComplete?: () => void
 }
 
 export function stripWakePhrase(transcript: string): string {
-  return transcript
-    .replace(/^(hi|hey|hello)?\s*j\.?a\.?r\.?v\.?i\.?s\.?[,:\s]*/i, '')
-    .trim();
+  return transcript.replace(/^(hi|hey|hello)?\s*j\.?a\.?r\.?v\.?i\.?s\.?[,:\s]*/i, '').trim();
 }
 
 export class VoiceEngine {

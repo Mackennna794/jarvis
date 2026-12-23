@@ -60,7 +60,9 @@ export function ArcCore({ calmMode, isGreeting }: ArcCoreProps) {
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const reduced = calmMode ? 1 : 0;
-    const simulatedSpeak = audioLevelRef.speaking ? 0.38 + Math.sin(state.clock.elapsedTime * 10) * 0.16 : 0;
+    const simulatedSpeak = audioLevelRef.speaking
+      ? 0.38 + Math.sin(state.clock.elapsedTime * 10) * 0.16
+      : 0;
     const targetLevel = Math.max(audioLevelRef.level, simulatedSpeak, isGreeting ? 0.48 : 0);
 
     const uTime = material.uniforms['uTime'];

@@ -34,7 +34,9 @@ describe('Dual Live Brain Gateway', () => {
   it('returns mock-replay mode when keys are missing and enforces auth when enabled', async () => {
     const lockedConfig = loadServerConfig({ NODE_ENV: 'test', AUTH_REQUIRED: 'true' });
     const lockedApp = createApp(lockedConfig);
-    expect((await lockedApp.request('/api/live/gemini-token', { method: 'POST' })).status).toBe(401);
+    expect((await lockedApp.request('/api/live/gemini-token', { method: 'POST' })).status).toBe(
+      401
+    );
     expect(
       (
         await lockedApp.request('/api/brain/chatgpt', {

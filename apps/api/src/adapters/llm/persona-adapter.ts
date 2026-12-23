@@ -168,7 +168,11 @@ export class PersonaAdapter implements JarvisLlmAdapter {
     }
 
     // 5. Real System Diagnostics
-    if (/\b(telemetry|status|diagnostics|diagnostic|health|system info|specs|memory|ram|cpu)\b/i.test(lower)) {
+    if (
+      /\b(telemetry|status|diagnostics|diagnostic|health|system info|specs|memory|ram|cpu)\b/i.test(
+        lower
+      )
+    ) {
       const totalGb = (os.totalmem() / 1024 ** 3).toFixed(1);
       const freeGb = (os.freemem() / 1024 ** 3).toFixed(1);
       const uptimeMin = Math.floor(process.uptime() / 60);
@@ -182,7 +186,9 @@ export class PersonaAdapter implements JarvisLlmAdapter {
     }
 
     // 6. Persistent Notes / Tasks
-    const addNoteMatch = text.match(/^(?:remember|note|add note|save note|task|remind me(?: to)?)\s+[:-]?\s*(.+)$/i);
+    const addNoteMatch = text.match(
+      /^(?:remember|note|add note|save note|task|remind me(?: to)?)\s+[:-]?\s*(.+)$/i
+    );
     if (addNoteMatch && addNoteMatch[1]) {
       const noteText = addNoteMatch[1].trim().slice(0, 200);
       const total = this.store.addNote(noteText);
@@ -198,26 +204,37 @@ export class PersonaAdapter implements JarvisLlmAdapter {
     if (/\b(list|show|read|my)\s+(notes|tasks|reminders)\b/i.test(lower) || lower === 'notes') {
       const notes = this.store.getNotes();
       if (notes.length === 0) {
-        return make('Your notes log is empty, sir. Say "remember <something>" to save one.', 'notes');
+        return make(
+          'Your notes log is empty, sir. Say "remember <something>" to save one.',
+          'notes'
+        );
       }
-      return make(`Saved notes, sir: ${notes.map((n, i) => `${i + 1}. ${n}`).join(' | ')}`, 'notes');
+      return make(
+        `Saved notes, sir: ${notes.map((n, i) => `${i + 1}. ${n}`).join(' | ')}`,
+        'notes'
+      );
     }
 
     // 7. Search loaded Knowledge Base directly
-    const searchMatch = text.match(/^(?:search data|search knowledge|lookup|find in docs)\s+(.+)$/i);
+    const searchMatch = text.match(
+      /^(?:search data|search knowledge|lookup|find in docs)\s+(.+)$/i
+    );
     if (searchMatch && searchMatch[1]) {
       const hits = this.store.searchRelevant(searchMatch[1], 2);
       if (hits.length === 0) {
         return make(`No matching entries found for "${searchMatch[1]}", sir.`, 'general');
       }
-      const summary = hits.map(h => `[${h.title}] ${h.content.slice(0, 140).replaceAll(/\s+/g, ' ')}...`).join(' — ');
+      const summary = hits
+        .map(h => `[${h.title}] ${h.content.slice(0, 140).replaceAll(/\s+/g, ' ')}...`)
+        .join(' — ');
       return make(`From your data, sir: ${summary}`, 'general');
     }
 
     // 8. Safe Math Calculator
     const mathMatch =
-      text.match(/^(?:calc|calculate|compute|solve|eval|what(?:'s| is))\s+([0-9+\-*/().%^\s]+)\??$/i) ??
-      (/^[0-9\s()+\-*/.%^]+$/.test(text) && /[+\-*/%^]/.test(text) ? [text, text] : null);
+      text.match(
+        /^(?:calc|calculate|compute|solve|eval|what(?:'s| is))\s+([0-9+\-*/().%^\s]+)\??$/i
+      ) ?? (/^[0-9\s()+\-*/.%^]+$/.test(text) && /[+\-*/%^]/.test(text) ? [text, text] : null);
     if (mathMatch && mathMatch[1]) {
       const value = evaluateMath(mathMatch[1]);
       if (value !== null) {
@@ -229,11 +246,11 @@ export class PersonaAdapter implements JarvisLlmAdapter {
     const scanMatch = text.match(/^(?:scan|analyze|analyse|inspect|reverse)\s+([^\s]+)$/i);
     if (scanMatch && mathOrVerbNotReserved(scanMatch[1])) {
       const targetPath = scanMatch[1];
-      return make(
-        `Initiating sandboxed REA inspection on "${targetPath}", sir.`,
-        'rea',
-        { type: 'run_rea_scan', panelId: 'rea-workbench', targetPath }
-      );
+      return make(`Initiating sandboxed REA inspection on "${targetPath}", sir.`, 'rea', {
+        type: 'run_rea_scan',
+        panelId: 'rea-workbench',
+        targetPath
+      });
     }
     if (/run\s+(rea|scan|inspection)|scan\s+demo/i.test(lower)) {
       return make(
@@ -270,13 +287,15 @@ export class PersonaAdapter implements JarvisLlmAdapter {
 
     // 11. Panel switching
     if (/template|slot|layout|widget|sublevel/i.test(lower)) {
-      return make(
-        'Opening the Templates slot, sir.',
-        'panel',
-        { type: 'open_panel', panelId: 'template-slot' }
-      );
+      return make('Opening the Templates slot, sir.', 'panel', {
+        type: 'open_panel',
+        panelId: 'template-slot'
+      });
     }
-    if (/\b(core|home|comms|chat)\b/i.test(lower) && /\b(open|show|go|back|switch)\b/i.test(lower)) {
+    if (
+      /\b(core|home|comms|chat)\b/i.test(lower) &&
+      /\b(open|show|go|back|switch)\b/i.test(lower)
+    ) {
       return make('Switching to Core Comms, sir.', 'panel', {
         type: 'open_panel',
         panelId: 'core-telemetry'
@@ -328,12 +347,10 @@ export class PersonaAdapter implements JarvisLlmAdapter {
   private buildSystemPrompt(query: string): string {
     const relevant = this.store.searchRelevant(query, 3);
     const notes = this.store.getNotes();
-    const kbBlock = relevant
-      .map(e => `### ${e.title}\n${e.content.slice(0, 1200)}`)
-      .join('\n\n');
+    const kbBlock = relevant.map(e => `### ${e.title}\n${e.content.slice(0, 1200)}`).join('\n\n');
     const notesBlock = notes.length > 0 ? `\n\nSaved User Notes:\n- ${notes.join('\n- ')}` : '';
     return [
-      'You are J.A.R.V.I.S., Tony Stark\'s sharp, calm, loyal, and concise AI assistant.',
+      "You are J.A.R.V.I.S., Tony Stark's sharp, calm, loyal, and concise AI assistant.",
       'Always address the user naturally as "sir". Keep responses under 3 sentences unless the user asks for detail.',
       kbBlock ? `\nRelevant Workspace Knowledge:\n${kbBlock}` : '',
       notesBlock

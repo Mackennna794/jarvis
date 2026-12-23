@@ -4,38 +4,38 @@
 
 ## 1. Runtime & CLI Capability Matrix
 
-| Tool / Runtime | Status | Location / Version | Notes |
-| :--- | :--- | :--- | :--- |
-| `python` | **Available** | `C:\Users\DELL\AppData\Local\Programs\Python\Python315\python.exe` (`3.15.3`) | Used for local structural/security validation |
-| `pip` | **Available** | `pip 26.3` | Only `pip` installed in site-packages |
-| `code` (VS Code) | **Available** | `C:\Users\DELL\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd` (`1.151.0`) | Ready for workspace editing |
-| `winget` | **Available** | `WindowsApps\winget.exe` | Use to install Node.js LTS & Git |
-| Google Chrome | **Available** | `C:\Program Files\Google\Chrome\Application\chrome.exe` | Supports WebGL + Web Speech API |
-| Microsoft Edge | **Available** | `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` | Supports WebGL + Web Speech API |
-| `node` / `npm` / `npx` | **Missing** | Not on PATH or `C:\Program Files\nodejs` | Required for `npm install`, Vite, Vitest, Hono, `rea-agents` |
-| `pnpm` / `yarn` / `bun` | **Missing** | Not installed | Using npm workspaces for lowest setup friction |
-| `git` / `gh` | **Missing** | Not on PATH or `C:\Program Files\Git` | Install via `winget install Git.Git` |
-| `docker` | **Missing** | Not installed | Needed only for containerized prod builds |
-| `go` / `rust` / `cargo` / `uv` | **Missing** | Not installed | `cargo` optional if building `rtk` from source |
-| `rtk` | **Missing** | Not installed | Scoped guide added at `.skills/rtk/README.md` |
-| `ponytail` | **Missing** | Not installed as global plugin | Scoped rule added at `.skills/ponytail/SKILL.md` |
+| Tool / Runtime                 | Status        | Location / Version                                                                | Notes                                                        |
+| :----------------------------- | :------------ | :-------------------------------------------------------------------------------- | :----------------------------------------------------------- |
+| `python`                       | **Available** | `C:\Users\DELL\AppData\Local\Programs\Python\Python315\python.exe` (`3.15.3`)     | Used for local structural/security validation                |
+| `pip`                          | **Available** | `pip 26.3`                                                                        | Only `pip` installed in site-packages                        |
+| `code` (VS Code)               | **Available** | `C:\Users\DELL\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd` (`1.151.0`) | Ready for workspace editing                                  |
+| `winget`                       | **Available** | `WindowsApps\winget.exe`                                                          | Use to install Node.js LTS & Git                             |
+| Google Chrome                  | **Available** | `C:\Program Files\Google\Chrome\Application\chrome.exe`                           | Supports WebGL + Web Speech API                              |
+| Microsoft Edge                 | **Available** | `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`                    | Supports WebGL + Web Speech API                              |
+| `node` / `npm` / `npx`         | **Missing**   | Not on PATH or `C:\Program Files\nodejs`                                          | Required for `npm install`, Vite, Vitest, Hono, `rea-agents` |
+| `pnpm` / `yarn` / `bun`        | **Missing**   | Not installed                                                                     | Using npm workspaces for lowest setup friction               |
+| `git` / `gh`                   | **Missing**   | Not on PATH or `C:\Program Files\Git`                                             | Install via `winget install Git.Git`                         |
+| `docker`                       | **Missing**   | Not installed                                                                     | Needed only for containerized prod builds                    |
+| `go` / `rust` / `cargo` / `uv` | **Missing**   | Not installed                                                                     | `cargo` optional if building `rtk` from source               |
+| `rtk`                          | **Missing**   | Not installed                                                                     | Scoped guide added at `.skills/rtk/README.md`                |
+| `ponytail`                     | **Missing**   | Not installed as global plugin                                                    | Scoped rule added at `.skills/ponytail/SKILL.md`             |
 
 ## 2. Active Antigravity Plugins
 
-| Plugin | Status | Notes |
-| :--- | :--- | :--- |
-| `firebase` | Installed | Available for optional future Hosting/Auth/Firestore deployment |
+| Plugin                                   | Status    | Notes                                                               |
+| :--------------------------------------- | :-------- | :------------------------------------------------------------------ |
+| `firebase`                               | Installed | Available for optional future Hosting/Auth/Firestore deployment     |
 | `gdocs` / `gdrive` / `gmail` / `gsheets` | Installed | Google Workspace suite (not required for J.A.R.V.I.S. core runtime) |
 
 ## 3. Active Skills & Ingested Packages
 
-| Skill Name | Location | Status | Purpose in J.A.R.V.I.S. |
-| :--- | :--- | :--- | :--- |
-| `frontend-design` | `jarvis/.skills/frontend-design/SKILL.md` | **Ingested (uploaded zip)** | Bold non-generic aesthetic direction, typography, atmosphere, motion |
-| `ui-ux-design` | `jarvis/.skills/ui-ux-design/SKILL.md` + 6 `references/*.md` | **Ingested (uploaded zip)** | Design tokens, R3F 3D recipes, animation recipes, WCAG 2.1 AA checklist, tech stack |
-| `ponytail` | `jarvis/.skills/ponytail/SKILL.md` | **Project-scoped rule** | YAGNI/minimalist coding discipline without stripping security/a11y |
-| `rtk` | `jarvis/.skills/rtk/README.md` | **Project-scoped guide** | Token-compression proxy guidance for CLI output |
-| Built-in AGY skills (20) | `builtin/skills/*` | Active in host | `agy-customizations`, `generative_ui`, `mcp-app-development`, `run-workflow`, `automation`, etc. |
+| Skill Name               | Location                                                     | Status                      | Purpose in J.A.R.V.I.S.                                                                          |
+| :----------------------- | :----------------------------------------------------------- | :-------------------------- | :----------------------------------------------------------------------------------------------- |
+| `frontend-design`        | `jarvis/.skills/frontend-design/SKILL.md`                    | **Ingested (uploaded zip)** | Bold non-generic aesthetic direction, typography, atmosphere, motion                             |
+| `ui-ux-design`           | `jarvis/.skills/ui-ux-design/SKILL.md` + 6 `references/*.md` | **Ingested (uploaded zip)** | Design tokens, R3F 3D recipes, animation recipes, WCAG 2.1 AA checklist, tech stack              |
+| `ponytail`               | `jarvis/.skills/ponytail/SKILL.md`                           | **Project-scoped rule**     | YAGNI/minimalist coding discipline without stripping security/a11y                               |
+| `rtk`                    | `jarvis/.skills/rtk/README.md`                               | **Project-scoped guide**    | Token-compression proxy guidance for CLI output                                                  |
+| Built-in AGY skills (20) | `builtin/skills/*`                                           | Active in host              | `agy-customizations`, `generative_ui`, `mcp-app-development`, `run-workflow`, `automation`, etc. |
 
 ## 4. `morluto/rea` Repository Audit
 
